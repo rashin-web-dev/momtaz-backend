@@ -24,3 +24,7 @@ djangorestframework-simplejwt
 django-filter
 djoser
 django-ckeditor
+gunicorn>=21.0
+python-dotenv==1.2.1
+whitenoise
+
