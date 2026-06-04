@@ -1,0 +1,122 @@
+{% extends 'main_template.html' %} {% block title %} جزئیات دوره {% endblock %}
+{% load static %}
+{% block main %}
+{% load i18n %}
+<div class="container-fluid  ">
+    <div class="container detail_m ">
+
+            {% comment %} start right_top side {% endcomment %}
+
+            <div class="d-flex flex-wrap detail justify-between align-center">
+
+                
+                <div class="d-flex align-items-center mt-4 teacher-info">
+                    <div >
+                                <h3>  دوره   {{ course.course_name }} </h3>
+                                <div class="d-flex justify-content-between">
+                                    <div >              
+                                        <span>
+                                            
+                                            <h5><i class="fa fa-globe info__icon ml-2 mt-2" aria-hidden="true"></i>زبان:&nbsp;&nbsp;</h5>
+
+                                        </span>
+                                    </div>
+                                    <div class='align'>
+                                        <h5 class='mt-2'>{{course.language}}</h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <div >
+                                        <span>
+                                            
+                                            <h5><i class="fa fa-users info__icon ml-2 mt-2" aria-hidden="true"></i>رده سنی: &nbsp;&nbsp;</h5>
+                                        </span>
+                                    </div>
+                                    <div class='align'>
+                                        {% if course.level == 'child' %}
+                                        <h5 class='mt-2'>خردسال</h5>
+                                        {% elif course.level == 'teenager'  %}
+                                            <h5 class='mt-2'>نوجوان</h5>
+                                        {% elif course.level == 'adult' %}
+                                            <h5 class='mt-2'>بزرگسال</h5>
+                                        {% endif %}
+                                        
+                                    </div>
+                                </div>
+                    </div>   
+                </div>
+        
+
+                <div class=' m-auto row col-xl-6 col-lg-6 col-md-6 justify-content-center col-sm-12  col-xs-12 ' dir="ltr">
+                    {% if course.book.all|length > 1 %}
+                        <div class=' owl-carousel owl-theme mt-4'>    
+                            {% for book in course.book.all %}
+                            {% if book.book_img %}
+                                <div class=' course_book '>                    
+                                    <img width="207" height="244" src="{{book.book_img}}" class="left_media d-inline item" alt="کتاب دوره">
+                                </div>
+                            {% endif %}
+                            {% endfor %}               
+                        </div> 
+                    {% else %}
+                        <div class='mt-4'>    
+                            {% for book in course.book.all %}
+                            {% if book.book_img %}
+                                <div class=' course_book '>                    
+                                    <img width="207" height="244" src="{{book.book_img}}" class="left_media d-inline " alt="کتاب دوره">
+                                </div>
+                            {% endif %}
+                            {% endfor %}               
+                        </div>
+                    {% endif %}
+                </div>          
+            </div>
+            
+            
+            <div class="text-right" dir="rtl">
+                <h4 >معرفی دوره : </h4>
+
+                {% autoescape off %}
+                    <p class='mb-2  text-justify'>{{course.more_information}}</p> 
+                {% endautoescape %}
+                
+                
+            </div>         
+
+   
+        
+    </div>
+    
+</div>
+
+{% endblock main %}
+
+{% comment %} loop:true,
+margin:10,
+nav:true, {% endcomment %}
+{% block script %}
+<script type="text/javascript">
+            
+    var owl = $('.owl-carousel');
+    var owlCarouselTimeout = 1000;
+    owl.owlCarousel({
+        items:1,
+        loop:true,
+        margin:10,
+        autoplay:false,
+        smartSpeed:1000,
+        autoplayTimeout:4000,
+        autoplayTimeout: owlCarouselTimeout,
+        autoplayHoverPause:false
+    });
+    //owl.on('mouseleave',function(){
+    //    owl.trigger('stop.owl.autoplay'); //this is main line to fix it
+    //    owl.trigger('play.owl.autoplay', [owlCarouselTimeout]);
+    //})
+
+
+</script>
+
+{% endblock script %}
+
+

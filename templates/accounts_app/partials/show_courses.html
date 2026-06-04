@@ -1,0 +1,359 @@
+{% load humanize %}
+{% if Student %}
+<table class="table table-sm show_course_table table_horizental ">
+    <thead>
+        <tr>
+            <th scope="col">ترم</th>
+            <th scope="col">دوره</th>
+            <th scope="col">استاد</th>
+            <th scope="col">وضعیت دوره</th>
+            <th scope="col">هزینه کل</th>
+            <th scope="col">هزینه پرداخت شده</th>
+            <th scope="col">هزینه باقی مانده</th>
+            <th scope="col " colspan="2">نمره پایانی</th>
+        </tr>
+    </thead>
+    
+    <tbody>
+
+        {% for course in Student %}
+        <tr>
+            <td scope="row">{{course.term.meeting_ed}}</th>
+            <td>{{course.term.course}}</td>
+            <td>{{course.term.teacher}}</td>
+            {% if course.term.term_condition == "registering" %}
+            <td>درحال ثبت نام</td>
+            {% elif course.term.term_condition == 'performing' %}
+            <td>درحال برگزاری</td>
+            {% elif course.term.term_condition == 'canceled' %}
+            <td>لغوشده</td>
+            {% elif course.term.term_condition == 'finished' %}
+            <td>پایان یافته</td>
+            {% endif %}
+            <td>{{course.cost|intcomma:False}} تومان</td>
+            <td>{{course.price_paid|intcomma:False}} تومان</td>
+            <td>{{course.remaining_cost|intcomma:False}} تومان</td>
+            {% if course.score_active == True and course.score_student %}
+                {% comment %} <td class="pr-2 pl-2">{{course.score_student.finall_score}}</td> {% endcomment %}
+                <td><a data-toggle="modal" data-target="#exampleModal1" class="detail_score">مشاهده ریز نمرات</a>
+                    <div  class="modal modal-md  m-auto fade" id="exampleModal1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="m-3">
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span class="close_icon" aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                            <div class="modal-body score_font ">
+                                <h1 class=" text-center  ">Term Report</h1>
+                                <div class="d_table detail_table">
+                                    <div class="table-row">
+                                        <div class="table-header">SCORE</div>
+                                        <div class="table-header">POINTS</div>
+                                        <div class="table-header ">ACTIVITIES</div>
+                                        <div class="table-header">.NO</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-data row_span_9 "> 
+                                        </div>
+                                        <div class="table-data">{{course.score_student.speaking}}</div>
+                                        <div class="table-data">12</div>
+                                        <div class="table-data">Speaking</div>
+                                        <div class="table-data gold">1</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-data">{{course.score_student.listening}}</div>
+                                        <div class="table-data">6</div>
+                                        <div class="table-data">Listening</div>
+                                        <div class="table-data gold">2</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-data">{{course.score_student.reading}}</div>
+                                        <div class="table-data">6</div>
+                                        <div class="table-data">Reading</div>
+                                        <div class="table-data gold">3</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-data">{{course.score_student.video}}</div>
+                                        <div class="table-data">4</div>
+                                        <div class="table-data">Video</div>
+                                        <div class="table-data gold">4</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-data">{{course.score_student.workbook}}</div>
+                                        <div class="table-data">6</div>
+                                        <div class="table-data">Homework</div>
+                                        <div class="table-data gold">5</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-data">{{course.score_student.presence}}</div>
+                                        <div class="table-data">6</div>
+                                        <div class="table-data">Presence</div>
+                                        <div class="table-data gold">6</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class=" inner">
+                                            <div class="table-data ">{{course.score_student.writing_exam}}</div>
+                                            <div class="table-data ">{{course.score_student.speaking_exam}}</div>
+                                        </div>
+                                        <div class=" inner">
+                                                <div class="table-data ">40</div>
+                                                <div class="table-data ">20</div>
+                                        </div>
+                                        <div class="Final_exam ">
+                                            <div class="inner">
+                                                <div class="table-data">Writing</div>
+                                                <div class="table-data">Speaking</div>
+                                            </div>
+                                            <div class="table-data w-header">Final exam</div>
+
+                                        </div>
+                                        
+                                        <div class="table-data gold">7</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-data">{{course.score_student.finall_score}}</div>
+                                        <div class="table-data gold">100</div>
+                                        <div class="table-data col_span_2 gold">TOTAL SCORE</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-data green d-flex justify-content-center align-items-center">
+                                            <div class=" check_input bg-white ml-1">
+                                                <div class="score_check">
+                                                    {% if course.score_student.acceptance == True %}
+                                                        <svg  xmlns="http://www.w3.org/2000/svg" height="1.5em" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#0a0a0a}</style><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>
+                                                        
+                                                    {% endif %} 
+                                                </div>
+                                            </div>
+                                            <span>PASS</span>
+                                        </div>
+                                        <div class="table-data red d-flex justify-content-center align-items-center">
+                                            <div class=" check_input bg-white ml-1">
+                                                <div class="score_check">
+                                                    
+                                                    {% if course.score_student.acceptance == False %}
+                                                    <svg xmlns="http://www.w3.org/2000/svg" height="1.5em" viewBox="0 0 384 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#050505}</style><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+                                                        
+                                                    {% endif %}
+                                                        
+                                                </div>
+                                            </div>
+                                            <span>FAIL</span>
+                                        </div>
+                                        <div class="table-data col_span_2 gold">RESULT</div>
+                                        
+                                    </div>
+                                
+                                
+                                </div>
+                                
+                            
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            {% else %}
+                <td>نامشخص</td>
+            {% endif %}
+
+        </tr>        
+        {% endfor %}        
+    </tbody>
+{% comment %} ---------------------------------------------------------------- {% endcomment %}
+</table>
+
+
+<table class="table table-sm show_course_table table_vertical ">
+    <tr>
+        <th>ترم</th>
+        {% for course in Student %}
+            <td>{{course.term.meeting_ed}}</td>
+        {% endfor %}
+    </tr>
+    <tr>
+        <th>دوره</th>
+        {% for course in Student %}
+            <td>{{course.term.course}}</td>
+        {% endfor %}
+    </tr>
+    <tr>
+        <th>استاد</th>
+        {% for course in Student %}
+            <td>{{course.term.teacher.name}} {{course.term.teacher.family}}</td>
+        {% endfor %}
+    </tr>
+    <tr>
+        <th>وضعیت دوره</th>
+        {% for course in Student %}
+            {% if course.term.term_condition == "registering" %}
+            <td>درحال ثبت نام</td>
+            {% elif course.term.term_condition == 'performing' %}
+            <td>درحال برگزاری</td>
+            {% elif course.term.term_condition == 'canceled' %}
+            <td>لغوشده</td>
+            {% elif course.term.term_condition == 'finished' %}
+            <td>پایان یافته</td>
+            {% endif %}
+            
+        {% endfor %}
+    </tr>
+    <tr>
+        <th>هزینه کل</th>
+        {% for course in Student %}
+            <td>{{course.cost|intcomma:False}} تومان</td>
+        {% endfor %}
+    </tr>
+    <tr>
+        <th>هزینه پرداخت شده</th>
+        {% for course in Student %}
+            <td>{{course.price_paid|intcomma:False}} تومان</td>
+        {% endfor %}
+                                            
+    </tr>
+    <tr>
+        <th>هزینه بافی مانده</th>
+        {% for course in Student %}
+            <td>{{course.remaining_cost|intcomma:False}} تومان</td>
+        {% endfor %}
+    </tr>
+    <tr>
+        <th scope="col">نمره پایانی</th>
+        {% for course in Student %}
+        {% if course.score_active == True %}
+        <td class="pr-2 pl-2 m-auto ">{{course.score_student.finall_score}}
+        <a data-toggle="modal" data-target="#exampleModal" class="border-r detail_score">مشاهده ریز نمرات</a>
+            <div  class="modal modal  fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="m-3">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span class="close_icon" aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    <div class="modal-body score_font ">
+                        <h1 class=" text-center  ">Term Report</h1>
+                        <div class="d_table detail_table">
+                            <div class="table-row">
+                                <div class="table-header">SCORE</div>
+                                <div class="table-header">POINTS</div>
+                                <div class="table-header ">ACTIVITIES</div>
+                                <div class="table-header">.NO</div>
+                            </div>
+                            <div class="table-row">
+                                <div class="table-data row_span_9 "> 
+                                </div>
+                                <div class="table-data">{{course.score_student.speaking}}</div>
+                                <div class="table-data">12</div>
+                                <div class="table-data">Speaking</div>
+                                <div class="table-data gold">1</div>
+                            </div>
+                            <div class="table-row">
+                                <div class="table-data">{{course.score_student.listening}}</div>
+                                <div class="table-data">6</div>
+                                <div class="table-data">Listening</div>
+                                <div class="table-data gold">2</div>
+                            </div>
+                            <div class="table-row">
+                                <div class="table-data">{{course.score_student.reading}}</div>
+                                <div class="table-data">6</div>
+                                <div class="table-data">Reading</div>
+                                <div class="table-data gold">3</div>
+                            </div>
+                            <div class="table-row">
+                                <div class="table-data">{{course.score_student.video}}</div>
+                                <div class="table-data">4</div>
+                                <div class="table-data">Video</div>
+                                <div class="table-data gold">4</div>
+                            </div>
+                            <div class="table-row">
+                                <div class="table-data">{{course.score_student.workbook}}</div>
+                                <div class="table-data">6</div>
+                                <div class="table-data">Homework</div>
+                                <div class="table-data gold">5</div>
+                            </div>
+                            <div class="table-row">
+                                <div class="table-data">{{course.score_student.presence}}</div>
+                                <div class="table-data">6</div>
+                                <div class="table-data">Presence</div>
+                                <div class="table-data gold">6</div>
+                            </div>
+                            <div class="table-row">
+                                <div class=" inner">
+                                    <div class="table-data ">{{course.score_student.writing_exam}}</div>
+                                    <div class="table-data ">{{course.score_student.speaking_exam}}</div>
+                                </div>
+                                <div class=" inner">
+                                        <div class="table-data ">40</div>
+                                        <div class="table-data ">20</div>
+                                </div>
+                                <div class="Final_exam ">
+                                    <div class="inner">
+                                        <div class="table-data">Writing</div>
+                                        <div class="table-data">Speaking</div>
+                                    </div>
+                                    <div class="table-data w-header">Final exam</div>
+
+                                </div>
+                                
+                                <div class="table-data gold">7</div>
+                            </div>
+                            <div class="table-row">
+                                <div class="table-data">{{course.score_student.finall_score}}</div>
+                                <div class="table-data gold">100</div>
+                                <div class="table-data col_span_2 gold">TOTAL SCORE</div>
+                            </div>
+                            <div class="table-row">
+                                <div class="table-data green d-flex justify-content-center align-items-center">
+                                    <div class=" check_input bg-white ml-1">
+                                        <div class="score_check">
+                                            {% if course.score_student.acceptance == True %}
+                                                <svg  xmlns="http://www.w3.org/2000/svg" height="1.5em" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#0a0a0a}</style><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>
+                                                
+                                            {% endif %} 
+                                        </div>
+                                    </div>
+                                    <span>PASS</span>
+                                </div>
+                                <div class="table-data red d-flex justify-content-center align-items-center">
+                                    <div class=" check_input bg-white ml-1">
+                                        <div class="score_check">
+                                            
+                                            {% if course.score_student.acceptance == False %}
+                                            <svg xmlns="http://www.w3.org/2000/svg" height="1.5em" viewBox="0 0 384 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><style>svg{fill:#050505}</style><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+                                                
+                                            {% endif %}
+                                                
+                                        </div>
+                                    </div>
+                                    <span>FAIL</span>
+                                </div>
+                                <div class="table-data col_span_2 gold">RESULT</div>
+                                
+                            </div>
+                        
+                        
+                        </div>
+                        
+                    
+                    </div>
+                </div>
+            </div>
+        </td>
+    {% else %}
+        <td>نامشخص</td>
+    {% endif %}
+        {% endfor %}
+
+
+            
+    </tr>
+    
+</table>
+
+
+{% endif %}
+
+    
+
+

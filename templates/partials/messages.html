@@ -1,0 +1,12 @@
+
+
+{% if messages %}
+    
+    {% for message in messages %}
+        <h4  class="message_container message_text alert alert-{{message.tags}}">
+            {{message}}
+        </h4>
+        
+    {% endfor %}
+        
+{% endif %}

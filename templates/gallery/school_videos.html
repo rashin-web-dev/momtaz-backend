@@ -1,0 +1,90 @@
+{% extends 'main_template.html' %} 
+{% block title %}ویدیوهای آموزشگاه
+
+
+{% endblock title %}
+
+{% block main %}
+
+
+<div class="container detail_m">
+    {% comment %} <h4 class="divider line glow" contenteditable>ویدیوهای آموزشگاه</h4> {% endcomment %}
+    <div dir="ltr" class="d-block   ">
+        <div class="row pb-row mb-5 owl-carousel owl-theme">
+            {% for video in intruduction_videos %}        
+            <div class="col-md-7 pb-video intro item">
+                <video width="360" height="360" controls class="video_gallery ">
+                    <source  src="{{video.main_video}}" type="">
+                </video> 
+                {% comment %} <label class="form-control form-control_width text-center bg">{{video.title}}</label>  {% endcomment %}
+            </div>       
+            {% endfor %}
+            
+        </div>  
+    </div>
+    <div class="">
+        <div class="container">
+            <div class="row   justify-content-center">
+            {% for video in page_obj %}
+            
+            <div class="col-md-4 pb-video school">
+                {% comment %} <video  width='250' height='250' controls class="video_gallery"> {% endcomment %}
+                <video width='640' height='360'  controls class="video_gallery school_video">
+                    <source  src="{{video.main_video}}" type="">
+                </video>
+                {% comment %} <label class="form-control form-control_width text-center bg">{{video.title}}</label>             {% endcomment %}
+            </div>
+            {% endfor %}
+        </div>
+            {% if videos|length > 12 %}
+                {% include 'partials/paginator.html' %}
+            {% endif %}
+        </div>
+    </div>
+    
+</div>
+
+
+
+{% endblock main %}
+
+{% block script %}
+    {% comment %} <script>
+        
+        var videos = document.getElementsByClassName("video_gallery");
+        var pb_video = document.getElementsByClassName("pb-video");
+        //var pb_video = document.getElementsByClassName("pb-video");
+        console.log('hejhjy');
+        
+        for (let index = 0; index < pb_video.length; index++) {
+            console.log('heybbbb');
+            console.log(pb_video[index]);
+            pb_video[index].mouseenter(function(){
+                console.log('hey');
+            })
+            
+        }
+
+    </script> {% endcomment %}
+
+        <script type="text/javascript">
+            
+            var owl = $('.owl-carousel');
+    var owlCarouselTimeout = 1000;
+    owl.owlCarousel({
+        items:1,
+        loop:true,
+        margin:10,
+        autoplay:false,
+        smartSpeed:1000,
+        autoplayTimeout:4000,
+        autoplayTimeout: owlCarouselTimeout,
+        autoplayHoverPause:false
+    });
+
+
+        </script>
+
+{% endblock script %}
+    
+

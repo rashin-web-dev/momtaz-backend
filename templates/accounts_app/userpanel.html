@@ -1,0 +1,83 @@
+{% extends 'main_template.html' %}
+{% load static %}
+{% load render_partial %}
+
+
+{% block title %} پنل کاربری {% endblock title %}
+{% block main %}
+<div class="container-fluid  ">
+	<div class="container ">
+		<div class=" text-right  align-items-center  detail_m row">
+			<div class=" row ">
+				<div class="d-flex info-flex  justify-content-center ">
+				{% if user_info.main_img %}
+					<div class="pic text-center">	
+							<img width="176" height="176" class="detail-img" src="{{user_info.main_img}}" alt="تصویر دانش آموز">
+					</div>                           
+                {% else %}
+					<div class="pic text-center">
+							<img width="176" height="176" class="detail-img" src="{% static 'media/images/icons/nophoto.png' %}" alt="بدون عکس">
+					</div>                            
+                {% endif %}
+					<div  class="user_left col-lg-8">
+					<h4>{{user_info.name}} {{user_info.family}}</h4>						
+					{% comment %} <div class="d-flex flex-column justify-content-start  user_info"> {% endcomment %}
+						<div class="d-flex flex-column justify-content-start  user_info">
+						<div class=" mt-1">
+							{% if user_info.address %}
+							<div class="d-flex align-items-start justify-content-start">
+								<i class="bi bi-geo-alt-fill info__icon ml-2 "></i>
+								<h5 class=" mb-5 mt-2"> آدرس:&nbsp;&nbsp;</h5>  
+								<h5 class=" mt-2 detail_text">{{user_info.address}}</h5>
+							</div>
+							{% endif %}	
+						</div>			
+						<div class="  mt-2">
+						{% if user_info.mobile %}
+						<div class="d-flex align-items-start justify-content-start">
+							<i class="bi bi-telephone-fill info__icon mb-5 ml-2 "></i>
+							<h5 class=" mb-5 mt-2">شماره تماس:&nbsp;&nbsp;</h5>  
+						
+							<h5 class=" mb-5 mt-2">{{user_info.mobile}}</h5>        
+						</div>
+						{% endif %}
+					{% comment %} </div> {% endcomment %}
+					</div>	
+				</div>
+				<div class="user_buttons mb-3">
+					<a  href="{% url 'accounts:update_profile' %}" class="button-83 ml-2">ویرایش پروفایل</a>
+					<a href="{% url 'accounts:change_password' %}?next={{ request.path }}" class="button-83"> تغییررمزعبور</a>
+					{% comment %} <a class="nav-link main_nav" href="{% url 'accounts:login' %}?next={{ request.path }}" >ورود</a> {% endcomment %}
+
+				</div>
+								
+			</div>							
+		</div>
+		<div class="col-12">
+			<div class=" text-center">
+				<div class="mt-4">
+					{%  render_partial  'accounts:show_courses' %}
+					
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock main %}
+{% block script %}
+<script>
+	var message_ele = document.querySelectorAll(".message_container");
+	message_ele.forEach(
+		function(node) {
+			setTimeout(function(){ 
+				node.style.display = "none"; 
+			}, 3000);}
+	);
+	</script>
+
+{% endblock script %}
+
+
+
+

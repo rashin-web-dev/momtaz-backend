@@ -1,0 +1,41 @@
+{% load static %}
+
+<div class=" col-lg-3 col-md-4 col-sm-12 pt-3 ">
+    <div class="our-team">
+        {% if teacher.user.main_img %}
+            <div class="pic">
+                <img width="128" height="128" src="{{teacher.user.main_img}}" alt="استاد">
+            </div>
+        {% else %}
+            <div class="pic">
+                <img width="128" height="128" src="{% static 'media/images/icons/nophoto.png' %}" alt="بدون عکس">
+            </div>
+        {% endif %}
+        <div class="team-contenT">
+            <h5 class="title">{{teacher.user.name}} {{teacher.user.family}}</h5>
+            <div >
+                <div class="d-flex justify-content-center align-items-center">
+                    <span>
+                        <i class="fa fa-globe info__icon ml-2 mt-2" aria-hidden="true"></i>
+
+                    </span>
+                                                    
+                    <span class="post pt-1">{{teacher.language.all|join:" ، " }}</span>
+                </div>
+                <div class="d-flex justify-content-center align-items-center mb-3">
+                    <span>
+                        <i class="fa fa-users info__icon ml-2 mt-2" aria-hidden="true"></i>
+
+                    </span>
+                
+                    <span class="post pt-3 ">{{teacher.level}}</span>
+                </div>
+            </div>
+            
+        </div>
+        <ul class="social">
+            <li><a href="/teacher-detail/{{teacher.slug}}">درباره استاد</a></li>
+
+        </ul>
+    </div>
+</div>

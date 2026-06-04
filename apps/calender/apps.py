@@ -1,0 +1,7 @@
+from django.apps import AppConfig
+
+
+class CalenderConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'apps.calender'
+    verbose_name = 'تقویم'

@@ -1,0 +1,33 @@
+{% extends 'main_template.html' %} 
+{% block title %}
+ویدیوهای دانش آموزان
+
+
+{% endblock title %}
+
+{% block main %}
+
+
+
+<div class="container">
+    <div class="d-flex   justify-content-center my-mb detail_m flex-wrap">
+    {% for video in page_obj %}
+    
+    <div class="  advanced_video mb-4 ml-4">
+        {% comment %} <video  width='250' height='250' controls class="video_gallery"> {% endcomment %}
+       <video width="272" height="484"   controls="controls" class="video_gallery advansed">
+            <source  src="{{video.main_video}}" type="video/mp4">
+        </video>
+        {% comment %} <label class="form-control form-control_width text-center bg">{{video.title}}</label>             {% endcomment %}
+    </div>
+    {% endfor %}
+</div>
+
+{% if videos|length > 12 %}
+    {% include 'partials/paginator.html' %}
+{% endif %}
+
+
+
+
+{% endblock main %}

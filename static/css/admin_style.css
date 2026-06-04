@@ -1,0 +1,128 @@
+.field-display_image img{
+    width: 8rem !important;
+    height: 8rem !important;
+    border-radius: 0.25rem;
+}
+
+.s_message{
+    width: 15rem;
+}
+
+/* .text span , .text a{
+    font-size: 1rem;
+} */
+td{
+    font-size: 0.8rem;
+    vertical-align: middle;
+}
+/* start student model */
+.column-user_age span{
+    width: 2rem;
+}
+.column-student_course span{
+    width: 8rem;
+}
+/* end student model */
+
+/* start panel column */
+nav#nav-sidebar {
+    display: grid;
+
+}
+
+nav#nav-sidebar {
+    display: grid;
+
+}
+.app-main.module{
+    order: 0;
+}
+
+.app-auth.module{
+    order: 2;
+}
+.app-accounts.module{
+    order: 1;
+}
+.app-student.module{
+    order: 3;
+}
+.app-teacher.module {
+    order: 4;
+}
+
+.app-course.module{
+    order: 5;
+}
+.app-education.module{
+    order: 6;
+}
+.app-score.module{
+    order: 7;
+}
+.app-calender.module{
+    order: 9;
+}
+.app-gallery.module{
+    order: 8;
+}
+
+/* D:\Django\momtaz_web\venv\Lib\site-packages\django\contrib\admin\static\admin\css\base.css */
+/* end panel column */
+
+.dynamic-teacher td{
+    display: block;
+    border-bottom: 0;
+    margin-top: 2rem;
+
+}
+
+.inline-group .tabular tr.has_original td {
+    padding-top: 2em;
+    margin-bottom: 1rem;
+}
+
+
+
+.original th{
+    display: none;
+}
+.my_label{
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    margin-top: 1.5rem;
+}
+.related-widget-wrapper {
+    margin-bottom: 1.5rem;
+}
+.related-widget-wrapper {
+
+    margin-left: 5rem;
+}
+
+#nav-filter{
+    display: none ;
+}
+
+.delete_label, #id_teacher-0-DELETE {
+    position: relative;
+    right: 34rem;
+    bottom: 3rem;
+}
+/* thead{
+    visibility: hidden;
+} */
+#teacher-0 .original{
+    display: none;
+}
+
+/* course */
+td.field-display_books {
+    display: inline-block;
+    width: 9rem;
+}
+#changelist-filter {
+
+    max-width: 8rem;
+}

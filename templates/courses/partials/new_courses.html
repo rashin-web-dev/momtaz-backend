@@ -1,0 +1,51 @@
+{% load static %}
+
+    
+
+    <div class="container fesh">
+        <span>
+            <img width="45" height="61" class="ml-2 pb-3" src="{% static 'media/images/icons/fesh3.png' %}" alt="firecracker">
+        </span>
+        <span class=" start__title index_font"> دوره های فعال</span>
+        <span>
+            <img width="45" height="61" class="ml-2 pb-3 rotate" src="{% static 'media/images/icons/fesh3.png' %}" alt="firecracker">
+        </span>
+        <div class="row  pt-2">            
+                {% for course in courses %}
+                    {% include 'partials/courses.html' with type=1 %}
+                {% endfor %}
+            
+        </div>
+    </div>
+
+
+
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

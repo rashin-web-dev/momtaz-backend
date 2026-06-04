@@ -1,0 +1,40 @@
+{% extends 'main_template.html' %}
+{% load static %}
+
+{% block title %}
+    فرم ارسال کد
+{% endblock  %}
+{% block main %}
+
+<div class="container-fluid">
+    <div class="container">
+        <div class="" >
+            <div class="form_wrapper" id="customer_form">       
+                <form  action="" method="post"  id="register">
+                    {% csrf_token %} 
+                    <div id="">
+                        {{form.active_code}}
+                    </div>  
+                    <div class='account_btn'>
+                        <input type="submit" class=" form-control  "
+                            value="ارسال کد" />
+                    </div>                        
+                </form>               
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block script %}
+<script>
+    var message_ele = document.querySelectorAll(".message_container");
+    message_ele.forEach(
+        function(node) {
+            setTimeout(function(){ 
+                node.style.display = "none"; 
+            }, 3000);}
+    );
+    </script>
+
+{% endblock script %}

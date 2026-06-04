@@ -1,0 +1,45 @@
+{% extends 'main_template.html' %}
+{% load static %}
+
+{% block title %}صفحه جست و جو{% endblock title %}
+    
+    {% block main %} 
+    {% if query != '' %}
+    <div class="container-fluid detail_m  ">
+        <div class="container ">
+            {% if page_obj|length > 0 or courses|length > 0 %}
+            <h3 class= 'search_title mt-5'>   نتیجه جست وجوی عبارت  <span class='text-primary'>{{query}}</span>  </h3>
+
+            <div class="row pd-bottom pt-4">
+                <br>
+                {% comment %} ---------------------------------teachers-------------------------- {% endcomment %}
+                {% if page_obj|length > 0 %}
+                    <h4 class="divider line glow search_title col-md-12 mt-4" contenteditable>اساتید</h4>
+                    <br>
+                    {% for teacher in page_obj %}
+                    {% include 'partials/teachers.html' %}
+
+                    {% endfor %}
+                {% endif %}
+                {% comment %} ------------------------------------courses----------------------- {% endcomment %}
+                {% if courses|length > 0 %}
+                <h4 class="divider line glow search_title col-md-12 mt-5" contenteditable>دوره ها</h4>                    
+                    <br>
+                    {% for course in courses %}
+                    {% include 'partials/courses.html' %}
+
+                    {% endfor %}
+                {% endif %}
+            </div>
+            {% elif page_obj|length == 0 or courses|length == 0 %}
+                <h3 class= 'search_title mt-4'>نتیجه ای پیدا نشد!</h3>
+            {% comment %} {% elif query === '' %}   شرط خالی بوذن کوئزی{% endcomment %}
+            {{ empty }}
+                <h2 class= 'search_title mt-4'></h2>   
+            {% endif %}
+        </div>
+    </div>
+
+{% comment %} {% include 'partials/paginator.html' %} {% endcomment %}
+{% endif %}
+{% endblock main %}

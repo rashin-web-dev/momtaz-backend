@@ -1,0 +1,134 @@
+{% comment %} Start header-top {% endcomment %} 
+{% load static %}
+
+{% load render_partial %}
+<section class='d-flex top_header justify-content-between'> 
+  <div class="logo_title ml-3">
+    <h1 class="navbar-brand__top text-light " href="#">آموزشگاه زبان ممتاز</h1>
+  </div>
+  <div class=' socia_media'>
+
+    
+    <a class='tooltip' href="https://instagram.com/momtaz_language_school?igshid=YmMyMTA2M2Y=" target='_blank'>
+      <span class='social tooltiptext  ml-2'>Momtaz_language_school</span>
+      <i class="fa fa-instagram  " aria-hidden="true"></i>
+    </a> <br>
+    <a class='tooltip'>
+      <span class='social tooltiptext ml-2'>09160012006</span>
+      
+      <i class='fa fa-whatsapp  ' ></i>
+    </a>
+    
+  </div>
+</section>
+
+<div class=" header-top">
+  
+  <div class="wrapper d-flex justify-content-between ">
+    
+    <div class='board_div '>
+      <a class="nav-link   main_nav" href="{% url 'main:index' %}">
+        <img width="150" height="175"  src="{% static 'media/images/icons/logoF.svg' %}" alt="logo">
+      </a>
+      
+
+    </div>
+    
+    <nav class="navbar navbar-expand-lg navbar-light   nav_setting ">
+      
+      
+      
+      <div class="d-flex justify-content-between flex_search">
+        <button class="navbar-toggler m_button" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="  navbar-toggler-icon"></span>
+      </button>
+      <form action= "{% url 'search_app:search_view' %}"
+        class="form-inline search_form d-flex">
+        <input placeholder="جستجو" class="form-control form-control_width  parent_back " name="q" type="search" aria-label="Search">
+        {% comment %} <button class="btn  my-2 my-sm-0 search_form ml-3 d-contents" type="submit">جستجو</button> {% endcomment %}
+      </form>   
+      </div>
+      <div class="collapse navbar-collapse css-3d-text  " id="navbarSupportedContent">
+          
+          <ul class="navbar-nav nav ">
+              {% comment %} <li class="nav-item ">
+                  <a class="nav-link   main_nav" href="{% url 'main:index' %}">صفحه نخست </a>
+              </li> {% endcomment %}
+              <li class="nav-item">
+                  <a class="nav-link main_nav" href="{% url 'teachers_app:teachers' %}">معرفی اساتید</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle main_nav" href="#"role="button" data-toggle="dropdown"
+                aria-expanded="false">دوره ها
+              </a>
+              
+                <div class="dropdown-menu ">
+                    <a class="dropdown-item nav-link my_drop mr-auto" href="{% url 'courses_app:courses' level='child' %}">کودکان</a>
+                    <a class="dropdown-item nav-link my_drop mr-auto" href="{% url 'courses_app:courses' level='teenager' %}">نوجوانان</a>
+                    <a class="dropdown-item nav-link my_drop mr-auto" href="{% url 'courses_app:courses' level='adult' %}">بزرگسالان</a>
+  
+                  
+                </div>
+            </li>
+
+              <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle main_nav" href="#" role="button" data-toggle="dropdown"
+                      aria-expanded="false">
+                      گالری
+                  </a>
+                  <div class="dropdown-menu ">
+                      <a class="dropdown-item nav-link my_drop mr-auto" href="{% url 'gallery_app:schooll_videos' %}">ویدیوهای آموزشگاه</a>
+                      <a class="dropdown-item nav-link my_drop mr-auto" href="{% url 'gallery_app:advansed_videos' %}">ویدیوهای دانش آموزان</a>
+                      
+                  </div>
+              </li>
+            
+            {% if user.is_authenticated %}
+              <li class="nav-item">
+                <a class="nav-link main_nav" href="{% url 'accounts:logout' %}" >خروج</a>
+              </li>
+              {% if request.user.rank == 'Student' %}
+                <li class="nav-item">
+                  <a class="nav-link main_nav" href="{% url 'accounts:userpanel' %}">پنل کاربری</a>
+                </li>
+              {% elif request.user.rank == 'Teacher' %}
+                <li class="nav-item">
+                  <a class="nav-link main_nav" href="{% url 'accounts:change_password' %}">تغییر رمز</a>
+                </li>
+              {% endif %}
+              
+            {% else %}
+              <li class="nav-item">
+                <a class="nav-link main_nav" href="{% url 'accounts:register' %}" >ثبت نام</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link main_nav" href="{% url 'accounts:login' %}?next={{ request.path }}" >ورود</a>
+              </li>
+
+            {% endif %}
+            
+
+
+            {% comment %} <li class="nav-item">
+              <a class="nav-link main_nav" href="{% url 'student_app:cumment' %}" target="_blank"> نظرات دانش آموزان</a>
+            </li> {% endcomment %}
+            
+            
+          </ul> 
+              
+      </div>
+      
+        
+  </nav>
+  </div>
+</div> 
+
+
+                              {% comment %} <li class="nav-item">
+                <a class="nav-link" href="{% url 'blogs_app:blogs' %}"> مقالات</a>
+            </li> {% endcomment %}
+
+
+
+

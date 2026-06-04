@@ -1,0 +1,1 @@
+from momtaz.wsgi import application

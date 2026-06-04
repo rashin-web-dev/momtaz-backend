@@ -1,0 +1,20 @@
+<div class="container-fluid">
+    <div class="container">
+        <div class="form_tem" >
+            <div class="form_wrapper" id="customer_form">               
+                <form  action="" method="post"  id="register">
+                    <table class="start__text">
+                        {% csrf_token %} 
+                        {{form.as_table}}
+                        <tr>
+                            <td>
+                                <input type="submit" class="start__link start__link__buttom"                                
+                                value="ثبت نام" />                                
+                            </td>
+                        </tr>
+                    </table>                   
+                </form>                
+            </div>            
+        </div>
+    </div>
+</div>

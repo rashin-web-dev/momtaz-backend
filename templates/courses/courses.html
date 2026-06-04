@@ -1,0 +1,44 @@
+{% extends 'main_template.html' %}
+{% load static %}
+
+{% block title %} 
+
+    {% if level == 'child' %}
+        دوره های رده سنی کودکان
+    {% elif level == 'teenager'  %}
+        دوره های رده سنی نوجوانان
+    {% elif level == 'adult' %}
+        دوره های رده سنی بزرگسالان
+    {% elif level == '' %}
+        دوره های این رده سنی فعلا موجود نیست
+    {% endif %}
+
+{% endblock title %}
+    
+    {% block main %}
+    <div class="container-fluid teachers-bg ">
+        <div class="container detail_m">
+            {% if level == 'child' %}
+                <h4 class="divider line glow" contenteditable> دوره های رده سنی کودکان</h4>
+            {% elif level == 'teenager'  %}
+                <h4 class="divider line glow" contenteditable> دوره های رده سنی نوجوانان</h4>
+            {% elif level == 'adult' %}
+                <h4 class="divider line glow" contenteditable> دوره های رده سنی بزرگسالان</h4>
+            {% elif level == '' %}
+                <h4 class="divider line glow" contenteditable> دوره های این رده سنی فعلا موجود نیست </h4>
+            {% endif %}
+            
+            <div class="row pd-bottom ">
+                
+                {% for course in page_obj %}
+                    {% include 'partials/courses.html' %}
+                {% endfor %}
+                {% if courses|length > 12 %}
+                    {% include 'partials/paginator.html' %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+
+{% endblock main %}

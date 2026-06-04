@@ -1,0 +1,266 @@
+h1{
+    font-size: 3rem;
+}
+h2{
+    font-size: 2rem;
+}
+h3{
+    font-size: 1.5rem;
+}
+
+p{
+    font-size: 1.2rem;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    font-family: koodak !important;
+    direction: rtl !important;
+    background-color:rgb(241 237 237);
+
+}
+
+.dark-gold{
+    color: rgb(158, 132, 76);
+}
+
+.light-gold{
+    color: rgb(242 228 122);
+}
+.text_color1{
+    color: aliceblue;
+}
+.text_color2{
+    color: rgb(36, 36, 38);
+}
+.dark-back{
+    color: rgb(36, 36, 38);
+}
+/* Start header */
+.header-top{
+    background-image: url("../media/images/header/momtaz2.png");
+    max-width: 100%;
+    background-size: 100% 100%;
+    width: 100% !important;
+    top: 0;
+
+    box-shadow: 0 10px 17px 0px #000000;
+    position: relative;
+    /* box-shadow: -10px 18px 84px 22px rgba(0,0,0,0.75);
+-webkit-box-shadow: -10px 18px 84px 22px rgba(0,0,0,0.75);
+-moz-box-shadow: -10px 18px 84px 22px rgba(0,0,0,0.75); */
+}
+.wrapper{
+    padding-top: 2rem;
+}
+.ml_address{
+    margin-left: 5.5rem !important;
+}
+.search{
+    display: inline !important;
+    margin: 1rem !important;
+    margin-top: 1rem;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+}
+.logo__title{
+    color:  #D3AF37 !important;
+    /* new */
+    font-family: 'danstevis';
+    margin: 1rem 0 0;
+}
+.logo__img {
+    width: 100px;
+    height: 100px;
+
+}
+
+.container-fluid--background-image {
+    background-image: linear-gradient(-90deg,#5e5c5cde 0%, rgb(248, 240, 240) 40%, transparent 41%) ,url("../media/images/back/back2.jpg");
+    max-width: 100%;
+    background-size: 100% 100%;
+    height: 64vh;
+}
+.menu{
+    transition: right 0.3s ease-in;
+    display: flex;
+}
+.menu__item{
+    list-style: none;
+}
+.menu__link{
+    z-index: 99;
+    font-weight: 600;
+    font-size: 23px;
+    margin-left: 10px;
+    --h: 1.9em;   /* the height */
+    line-height: var(--h);
+    color: #0000;
+    text-shadow: 
+      0 calc(-1*var(--_t,0em)) rgb(253, 253, 253), 
+      0 calc(var(--h) - var(--_t,0em)) #d4b148;
+    overflow: hidden;
+    transition: .3s;
+}
+.menu__link:hover{
+    /* color: rgb(193 162 94) !important;
+    border-bottom: 2px solid rgb(242 228 122); */
+    --_t: var(--h);
+    
+
+
+}
+.menu__link--active{
+    color: rgb(202, 151, 3) !important;
+}
+/* End header */
+/* Start start */
+.start{
+    width: 40%;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    text-align: justify;
+    margin-top: 5rem;
+}
+.start__text, .start__title{
+    
+    
+    font-family: koodak;
+    grid-row: 2 / 5;
+    grid-column: 2 /6;
+    font-size: 1.1rem;
+    color: rgb(36, 36, 38);
+}
+.start__title{
+    grid-row: 1/3;
+    grid-column: 2/6;
+    text-align: center;
+    font-family: 'danstevis';
+    align-items: center;
+    font-size: 2rem;
+    font-weight: 600;
+}
+.start__link{
+    text-decoration: none !important;
+    margin: 0 auto;
+    font-family: 'danstevis';
+    font-weight: 600;
+    background: linear-gradient(45deg, rgb(242 228 122)6% , rgb(158, 132, 76)56%);
+    font-size: 2rem;
+    border-radius: 10px;
+    color: rgb(89, 89, 95);
+    transition: 0.5s;
+    grid-row: 5 / 6;
+    grid-column: 3/5;
+    align-self: center;
+    margin: 0 auto;
+    padding: 2px;
+
+}
+.start__link:hover{
+    background-color: rgb(242 228 122);
+    font-size: 2.5rem;
+    color: rgb(89, 89, 95);
+
+}
+
+
+/* End start */
+
+
+/* Start introduction */
+.introduction__video{
+    margin-left: 9rem;
+    width: 27rem;
+    height: 27.5rem;
+
+}
+.introduction_text{
+    width: 8rem;
+    text-align: justify;
+
+}
+/* End introduction */
+
+/* Start teachers */
+.teachers-bg{
+    background-color:rgb(241 237 237);
+}
+.teachrs-card__img{
+    width: 12rem ;
+    height: 12rem;
+    margin: 1rem auto;
+}
+.teachrs-card{
+    margin-top: 5rem;
+    background: linear-gradient(45deg, rgb(242 228 122)25% , rgb(158, 132, 76)56%);
+    box-shadow: -10px 18px 84px 22px rgba(0,0,0,0.75);
+-webkit-box-shadow: -10px 18px 84px 22px rgba(0,0,0,0.75);
+-moz-box-shadow: -10px 18px 84px 22px rgba(0,0,0,0.75);
+}
+/* End teachers */
+/* Start blog */
+.blog__text{
+    height: 2rem;
+}
+.blog__card{
+    height: 27rem;
+    margin-top: 2rem;
+}
+.blog__img{
+    width: 21rem;
+    height: 14rem;
+    margin: 5px auto;
+}
+/* End blog */
+/* Start footer */
+.footer__div{
+    height: 5.8rem;
+    background-color: #0f0f0f ; 
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+/* End footer */
+@media screen and (min-width: 375px) and (max-width: 667px) {
+    .header-top{
+
+        background-image: url("../media/images/header/momtaz_sm.png");
+        height: 6.5rem;
+    }
+    .container-fluid--background-image {
+        background-image: linear-gradient(-90deg,#5e5c5cde 0%, rgb(248, 240, 240) 58%, transparent 60%) ,url("../media/images/back/back2.jpg");
+    }
+    .menu {
+        display: block;
+        position: fixed;
+        flex-direction: column;
+        right: -291px;
+        top: 9rem;
+        background: white;
+        z-index: 2;
+        width: 188px;
+        padding: 25px;
+    }
+
+    .start{
+        width: 22rem;
+    }
+    .introduction__video{
+        width: 400px;
+        height: 420px;
+        margin: 0 auto;
+    }
+    .introduction_text{
+        width: 32rem;
+    }
+    .introduction_height{
+        height: 63rem !important;
+    }
+
+}

@@ -1,0 +1,27 @@
+{% load static %}
+
+<div dir='rtl' class="container-fluid footer__div">
+  <div class="info  d-flex justify-content-around">
+    {% for branch in brnchs %}
+    <div class="d-flex flex-column justify-content-start branch_item ">
+      <div
+        class="address mt-1"
+      >
+        <div class="d-flex justify-content-start">
+          <i class="fa fa-map-marker info__icon ml-2" aria-hidden="true"></i>
+          <h5 class=" mt-1 footer-sm">{{branch.branch_address}}</h5>
+        </div>
+      </div>
+
+      <div> 
+        <div class="d-flex justify-content-start  align-items-start">
+          <i class="fa fa-phone info__icon  ml-2 " aria-hidden="true"></i>
+          <h5 class="  phone__number">شماره تماس:</h5>          
+          <h5 class="  phone__number">{{branch.branch_phone.all|join:" - " }}</h5>        
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+  
