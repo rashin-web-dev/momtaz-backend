@@ -7,9 +7,12 @@ LANGUAGE_CODE = 'fa'
 import sys
 # sys.path.insert(0,'/home/cp57067/public_html')
 
-
 import locale
-locale.setlocale(locale.LC_ALL, "fa_IR.UTF-8")
+
+try:
+    locale.setlocale(locale.LC_ALL, "fa_IR.UTF-8")
+except locale.Error:
+    pass
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
