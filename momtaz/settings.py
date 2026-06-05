@@ -240,9 +240,11 @@ WSGI_APPLICATION = 'momtaz.wsgi.application'
 
 
 
-CSRF_TRUSTED_ORIGINS = ['http://*.momtaz-academy.ir', 'momtaz.onrender.com',
-    'localhost',
-    '127.0.0.1', 'https://*.example.com', 'https://*.momtaz-academy.ir']
+CSRF_TRUSTED_ORIGINS = [
+    'https://momtaz.onrender.com',
+    'http://localhost',
+    'http://127.0.0.1',
+]
 # CSRF_COOKIE_SECURE = False
 SESSION_COOKIE_SECURE = False
 # CSRF_COOKIE_SECURE=False
@@ -350,9 +352,9 @@ USE_I18N = True
 USE_TZ = False
 
 # ===========
-STATIC_URL = '/static/'
+# STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_DIRS = [BASE_DIR / 'static']
+# STATICFILES_DIRS = [BASE_DIR / 'static']
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
