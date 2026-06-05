@@ -344,14 +344,20 @@ TIME_ZONE = "Asia/Tehran"
 USE_I18N = True
 
 USE_TZ = False
-STATIC_URL = 'static/'
+
 # ===========
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 # STATIC_ROOT = (
 #     os.path.join(BASE_DIR, 'collected-static'),
 # )
 # STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 # STATIC_ROOT = '/home/cp57067/public_html/static'
-STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 # STATICFILES_DIRS = '/home/cp57067/public_html/static'
 
 # STATICFILES_DIRS = '/home/cp57067/public_html/static'
@@ -360,7 +366,6 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # ]
 
 
-STATICFILES_DIRS = (os.path.join(BASE_DIR, 'static/'),)
 
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
@@ -375,12 +380,12 @@ AUTH_USER_MODEL='accounts.CustomUser'
 CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.random_char_challenge'
 # CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.word_challenge'
 
-DEFAULT_FILE_STORAGE = '/home/cp57110/domains/media.momtaz-academy.ir/public_ftp'
-FTP_STORAGE_LOCATION = '/home/cp57110/domains/media.momtaz-academy.ir/public_ftp'
-FTP_STORAGE_USERNAME = 'rashin@media.momtaz-academy.ir'
-FTP_STORAGE_PASSWORD = '882807Rr'
-FTP_HOST = 'media.momtaz-academy.ir'
-BASE_URL = "https://media.momtaz-academy.ir/"
+# DEFAULT_FILE_STORAGE = '/home/cp57110/domains/media.momtaz-academy.ir/public_ftp'
+# FTP_STORAGE_LOCATION = '/home/cp57110/domains/media.momtaz-academy.ir/public_ftp'
+# FTP_STORAGE_USERNAME = 'rashin@media.momtaz-academy.ir'
+# FTP_STORAGE_PASSWORD = '882807Rr'
+# FTP_HOST = 'media.momtaz-academy.ir'
+# BASE_URL = "https://media.momtaz-academy.ir/"
 
 # CKEDITOR_UPLOAD_PATH = "images/ckeditor/upload_file"
 # CKEDITOR_STORAGE_BACKEND= 'django.core.files.storage.FileSystemStorage'
