@@ -101,6 +101,7 @@ MIDDLEWARE = [
 SESSION_ENGINE = 'django.contrib.sessions.backends.db'
 ROOT_URLCONF = 'momtaz.urls'
 ALLOWED_HOSTS = [
+    'momtaz.onrender.com',
     'momtaz-academy.ir',
     'www.momtaz-academy.ir',
     '127.0.0.1',
@@ -115,8 +116,8 @@ CSRF_TRUSTED_ORIGINS = [
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
-CSRF_COOKIE_SECURE = True
-SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = False
+SESSION_COOKIE_SECURE = False
 
 CSRF_COOKIE_SAMESITE = 'Lax'
 SESSION_COOKIE_SAMESITE = 'Lax'
