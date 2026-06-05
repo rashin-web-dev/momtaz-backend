@@ -106,6 +106,7 @@ JALALI_DATE_DEFAULTS = {
 MIDDLEWARE = [
     'momtaz.redirect_middleware.RedirectMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -121,6 +122,7 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:3000',  # Add your client-side origin
     
 ]
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 CORS_ALLOW_HEADERS = [
     'accept',
     'accept-encoding',
