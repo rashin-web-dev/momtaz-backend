@@ -122,7 +122,7 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:3000',  # Add your client-side origin
     
 ]
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 CORS_ALLOW_HEADERS = [
     'accept',
     'accept-encoding',
