@@ -349,9 +349,9 @@ STATIC_URL = 'static/'
 # STATIC_ROOT = (
 #     os.path.join(BASE_DIR, 'collected-static'),
 # )
-STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+# STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 # STATIC_ROOT = '/home/cp57067/public_html/static'
-# STATIC_ROOT = BASE_DIR / 'collected-static'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 # STATICFILES_DIRS = '/home/cp57067/public_html/static'
 
 # STATICFILES_DIRS = '/home/cp57067/public_html/static'
