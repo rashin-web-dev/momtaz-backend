@@ -276,24 +276,24 @@ SESSION_COOKIE_SECURE = False
 #     }
 # }
 
-DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.mysql',
-            'NAME': 'momtaz',
-            'USER': 'rashin3',
-            'PASSWORD': 'Rashin@12345',
-            'HOST': '127.0.0.1',  # MUST BE 127.0.0.1, NOT 'localhost'
-            'PORT': '3306',
-        }
-    }
-
-# import dj_database_url
-
 # DATABASES = {
-#     "default": dj_database_url.config(
-#         default=os.environ.get("DATABASE_URL")
-#     )
-# }
+#         'default': {
+#             'ENGINE': 'django.db.backends.mysql',
+#             'NAME': 'momtaz',
+#             'USER': 'rashin3',
+#             'PASSWORD': 'Rashin@12345',
+#             'HOST': '127.0.0.1',  # MUST BE 127.0.0.1, NOT 'localhost'
+#             'PORT': '3306',
+#         }
+#     }
+
+import dj_database_url
+
+DATABASES = {
+    "default": dj_database_url.config(
+        default=os.environ.get("DATABASE_URL")
+    )
+}
 # DATABASES = {
 #     'default': {
 #         'ENGINE': 'django.db.backends.postgresql_psycopg2',
