@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-d7k_cyf6$lnyly1oa7nk$m%kr0^(3im5_pdf#t@bw52#v6a$y0'
-# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -240,7 +240,9 @@ WSGI_APPLICATION = 'momtaz.wsgi.application'
 
 
 
-CSRF_TRUSTED_ORIGINS = ['http://*.momtaz-academy.ir', 'http://*.localhost:3000', 'https://*.example.com', 'https://*.momtaz-academy.ir']
+CSRF_TRUSTED_ORIGINS = ['http://*.momtaz-academy.ir', 'momtaz.onrender.com',
+    'localhost',
+    '127.0.0.1', 'https://*.example.com', 'https://*.momtaz-academy.ir']
 # CSRF_COOKIE_SECURE = False
 SESSION_COOKIE_SECURE = False
 # CSRF_COOKIE_SECURE=False
