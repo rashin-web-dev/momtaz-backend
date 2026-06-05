@@ -28,9 +28,9 @@ SECRET_KEY = 'django-insecure-d7k_cyf6$lnyly1oa7nk$m%kr0^(3im5_pdf#t@bw52#v6a$y0
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['momtaz-academy.ir', 'www.momtaz-academy.ir', 'https://momtaz-academy.ir/','*', 'http://*.momtaz-academy.ir']
+ALLOWED_HOSTS = ['momtaz-academy.ir', 'www.momtaz-academy.ir', 'https://momtaz-academy.ir/','*', 'http://*.momtaz-academy.ir', "https://momtaz.onrender.com", "momtaz.onrender.com", "localhost", "127.0.0.1", "http://localhost:3000", "https://localhost:3000", "http://*.localhost:3000", "https://*.localhost:3000" ]
 
 
 # Application definition
