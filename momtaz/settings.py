@@ -122,7 +122,16 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:3000',  # Add your client-side origin
     
 ]
+
+STATIC_URL = '/static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
+
 CORS_ALLOW_HEADERS = [
     'accept',
     'accept-encoding',
@@ -352,12 +361,7 @@ USE_I18N = True
 USE_TZ = False
 
 # ===========
-# STATIC_URL = '/static/'
-STATIC_ROOT = BASE_DIR / 'staticfiles'
-# STATICFILES_DIRS = [BASE_DIR / 'static']
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
 # STATIC_ROOT = (
 #     os.path.join(BASE_DIR, 'collected-static'),
 # )
