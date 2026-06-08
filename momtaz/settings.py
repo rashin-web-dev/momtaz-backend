@@ -249,15 +249,15 @@ DATABASES = {
     )
 }
 # DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql_psycopg2',
-#         'NAME': 'db_momtaz_react',
-#         'USER': 'postgres',
-#         'PASSWORD': '882807r',
-#         'HOST': '127.0.0.1',
-#         'PORT': '5432',
+#         'default': {
+#             'ENGINE': 'django.db.backends.mysql',
+#             'NAME': 'momtaz',
+#             'USER': 'rashin3',
+#             'PASSWORD': 'Rashin@12345',
+#             'HOST': '127.0.0.1',  # MUST BE 127.0.0.1, NOT 'localhost'
+#             'PORT': '3306',
+#         }
 #     }
-# }
 
 
 # CORS HEADERS

@@ -2,6 +2,7 @@ from django.contrib import admin
 from .models import Teacher, TeacherStudentCumment
 from admin_decorators import short_description
 from apps.accounts.models import CustomUser
+from django.utils.html import format_html
 
 
 
@@ -20,7 +21,12 @@ class TeacherAdmin(admin.ModelAdmin):
     # =====================================================
     @short_description('تصویر استاد')
     def display_image(self, obj):
-        return obj.user.display_image
+        if obj.user.main_img:
+            return format_html(
+                '<img src="{}" width="50" height="50" style="border-radius:50%;" />',
+                obj.user.main_img
+            )
+        return '-'
     # =====================================================
     @short_description('شعبه')
     def display_branch(self, obj):
