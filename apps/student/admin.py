@@ -61,7 +61,7 @@ class StudentAdmin( admin.ModelAdmin):
     # =====================================================
     @short_description('آدرس')
     def user_address(self, obj):
-        return obj.user.address
+        return obj.user.address or '-'
     
     # =====================================================
     @short_description('تصویر دانش آموز')
@@ -95,7 +95,7 @@ class StudentAdmin( admin.ModelAdmin):
     search_fields = ('user__family', 'user__name')
     # ordering = (  '')
     list_editable = ('placement', 'score_active' )
-    inlines = (ScoresInlineAdmin,)
+    # inlines = (ScoresInlineAdmin,)
     # export_as_xls   ماژولی برای گرفتن اکسل اطلاعات از کوئری
     actions = [ send_message,export_as_xls]
     
