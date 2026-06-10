@@ -48,5 +48,5 @@ class CommentView(APIView):
         ser_data = TeacherStudentCummentSerializer(data=request.POST)
         if ser_data.is_valid():
             ser_data.create(request, ser_data.validated_data)
-            return Response("نظر شما باموفقیت ثبت شد", status=status.HTTP_201_CREATED) 
+            return Response("Your comment has been submitted successfully", status=status.HTTP_201_CREATED) 
         return Response(ser_data.errors, status=status.HTTP_400_BAD_REQUEST)

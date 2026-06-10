@@ -3,7 +3,7 @@ from django.apps import AppConfig
 class EducationConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'apps.education'
-    verbose_name = 'ترم ها وهزینه ها'
+    verbose_name = 'Terms and Costs'
 
 
     def ready(self):

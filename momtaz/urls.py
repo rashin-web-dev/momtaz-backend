@@ -69,8 +69,8 @@ urlpatterns = [
     path("redoc/", schema_view.with_ui("redoc", cache_timeout=0), name="schema-redoc"),
 ]
 
-admin.site.site_header = "پنل مدیریت آموزشگاه ممتاز"
-admin.site.index_title = "به پنل مدیریت خوش آمدید"
+admin.site.site_header = "Momtaz Academy Management Panel"
+admin.site.index_title = "Welcome to Admin Panel"
 
 
 # handler403 = 'apps.main.views.error_403'

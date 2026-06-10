@@ -13,15 +13,14 @@ class MinimumLengthValidator:
     def validate(self, password, user=None):
         if len(password) < self.min_length:
             raise ValidationError(
-                _("رمز شما باید حداقل %(min_length)d کارکترباشد."),
+                _("Your password must contain at least %(min_length)d characters."),
                 code='password_too_short',
                 params={'min_length': self.min_length},
             )
 
     def get_help_text(self):
         return _(
-            # "Your password must contain at least %(min_length)d characters."
-            "رمز شما باید حداقل %(min_length)d کارکترباشد."
+            "Your password must contain at least %(min_length)d characters."
             % {'min_length': self.min_length}
         )
 
@@ -29,16 +28,13 @@ class NumberValidator(object):
     def validate(self, password, user=None):
         if not re.findall('\d', password):
             raise ValidationError(
-                # _("The password must contain at least 1 digit, 0-9."),
-                _("رمز شما باید شامل حداقل یک عدد باشد."),
-                
+                _("The password must contain at least 1 digit, 0-9."),
                 code='password_no_number',
             )
 
     def get_help_text(self):
         return _(
-            # "Your password must contain at least 1 digit, 0-9."
-            "رمز شما باید شامل حداقل یک عدد باشد."
+            "Your password must contain at least 1 digit, 0-9."
         )
 
 
@@ -46,15 +42,13 @@ class UppercaseValidator(object):
     def validate(self, password, user=None):
         if not re.findall('[A-Z]', password):
             raise ValidationError(
-                # _("The password must contain at least 1 uppercase letter, A-Z."),
-                _("رمز شمابایدشامل حداقل یک حرف بزرگ A-Z باشد."),
+                _("The password must contain at least 1 uppercase letter, A-Z."),
                 code='password_no_upper',
             )
     
     def get_help_text(self):
         return _(
-            # "Your password must contain at least 1 uppercase letter, A-Z."
-            "رمز شمابایدشامل حداقل یک حرف بزرگ A-Z باشد."
+            "Your password must contain at least 1 uppercase letter, A-Z."
         )
 
 
@@ -63,14 +57,12 @@ class LowercaseValidator(object):
         if not re.findall('[a-z]', password):
             raise ValidationError(
                 _("The password must contain at least 1 lowercase letter, a-z."),
-                _("رمز شماباید شامل حداقل یک حرف کوچک a-z باشد."),
                 code='password_no_lower',
             )
 
     def get_help_text(self):
         return _(
-            # "Your password must contain at least 1 lowercase letter, a-z."
-            "رمز شماباید شامل حداقل یک حرف کوچک a-z باشد."
+            "Your password must contain at least 1 lowercase letter, a-z."
         )
         
 # class SymbolValidator(object):

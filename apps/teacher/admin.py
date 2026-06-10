@@ -19,7 +19,7 @@ class TeacherAdmin(admin.ModelAdmin):
     list_editable = ['is_active',]
     # filter_horizontal = ('branch',)
     # =====================================================
-    @short_description('تصویر استاد')
+    @short_description('Instructor Photo')
     def display_image(self, obj):
         if obj.user.main_img:
             return format_html(
@@ -28,29 +28,29 @@ class TeacherAdmin(admin.ModelAdmin):
             )
         return '-'
     # =====================================================
-    @short_description('شعبه')
+    @short_description('Branch')
     def display_branch(self, obj):
         return obj.user.branch
         
     # =====================================================
-    @short_description('موبایل')
+    @short_description('Mobile')
     def display_mobile(self, obj):
         return obj.user.mobile_number
         
     # =====================================================
-    # برای نمایش فقط کاربران با رنک استاد هنگام افزودن استاد
+    # To display only users with Teacher rank when adding a teacher
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == 'user':
             kwargs["queryset"] = CustomUser.objects.filter(rank = 'Teacher')
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
     
     
-    # # نمایش فیلدهای many to many
-    # @short_description('شعبه ها') 
+    # To display many-to-many fields
+    # @short_description('Branches') 
     # def display_brnchs_teachers(self, obj):
     #     return ' ,'.join([branch.branch_name for branch in obj.branch.all()])
 
-    @short_description('زبان ها') 
+    @short_description('Languages') 
     def display_language_teachers(self, obj):
         return ' ,'.join([language.language_name for language in obj.language.all()])
     
@@ -65,7 +65,7 @@ class TeacherAdmin(admin.ModelAdmin):
 
 @admin.register(TeacherStudentCumment)
 class CummentAdmin(admin.ModelAdmin):
-    # برای نمایش کاربری که وضعیت کامنت رافعال کرده است 
+    # To track which user activated the comment status
     def save_model(self, request, obj, form, change):
         field = 'is_active'
         super().save_model(request, obj, form, change)
