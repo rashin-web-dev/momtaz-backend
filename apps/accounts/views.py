@@ -51,7 +51,7 @@ class RegisterUserAPI(APIView):
         if ser_data.is_valid():
             # print(ser_data.validated_data)
             ser_data.create(request, ser_data.validated_data) 
-            return Response('اطلاعات شما ثبت شد، کدفعال سازی راوارد کنید', status=status.HTTP_201_CREATED) 
+            return Response('Your information has been saved, please enter the activation code', status=status.HTTP_201_CREATED) 
         return Response(ser_data.errors, status=status.HTTP_400_BAD_REQUEST)
 
 # ******************************************************************************************************
@@ -72,7 +72,7 @@ class VerifyAPI(APIView):
                 return Response("Code is incorrect", status=status.HTTP_400_BAD_REQUEST)
                 
             except CustomUser.DoesNotExist:
-                return Response({"error": "کد وارد شده نامعتبر است"}, status=status.HTTP_400_BAD_REQUEST)
+                return Response({"error": "Invalid code entered"}, status=status.HTTP_400_BAD_REQUEST)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
@@ -97,7 +97,7 @@ class VerifyAPI(APIView):
 #                 #         user.save()
 #                 #         user = authenticate(username=user.mobile_number, password=user.password)
 #                 #         login(request, user)
-#                 #         return Response("ثبت نام شما با موفقیت انجام شد", status=status.HTTP_201_CREATED)
+#                 #         return Response("Registration completed successfully", status=status.HTTP_201_CREATED)
 #                 #     return Response("", status=status.HTTP_201_CREATED)
 #                 # return Response("Code is incorrect", status=status.HTTP_400_BAD_REQUEST)
 #             else:
@@ -122,7 +122,7 @@ def UpdateUserAPI(request, id):
     ser_data = UserUpdateSerializer(User, data=request.data)
     if ser_data.is_valid():
         ser_data.save()
-        return Response({"message": 'اطلاعات شما با موفقیت تغییر کرد', "status": status.HTTP_200_OK,"user": ser_data.data}, status=status.HTTP_200_OK)
+        return Response({"message": 'Your information has been updated successfully', "status": status.HTTP_200_OK,"user": ser_data.data}, status=status.HTTP_200_OK)
     return Response({"message": ser_data.errors, "status": status.HTTP_400_BAD_REQUEST}, status=status.HTTP_400_BAD_REQUEST)
 
 
@@ -148,7 +148,7 @@ def UpdateUserImgAPI(request, id):
         if 'main_img' in request.FILES:
             user.main_img = request.FILES['main_img']
             user.save()
-            return Response({"message": 'تصویر پروفایل با موفقیت تغییر یافت'}, status=status.HTTP_200_OK)
+            return Response({"message": 'Profile picture updated successfully'}, status=status.HTTP_200_OK)
     
     return Response({"message": 'Invalid data provided', "errors": ser_data.errors}, status=status.HTTP_400_BAD_REQUEST)
 # ******************************************************************************************************
@@ -164,7 +164,7 @@ def ChangePasswordAPI( request, id):
         user.set_password(ser_data.data['password'])
         user.active_code = utils.create_random_code(5)
         user.save()
-        return Response("رمز عبور شما با موفقیت تغییر یافت", status=status.HTTP_201_CREATED) 
+        return Response("Password changed successfully", status=status.HTTP_201_CREATED) 
     return Response(ser_data.errors, status=status.HTTP_400_BAD_REQUEST)
 
 # ******************************************************************************************************
@@ -182,7 +182,7 @@ class RememberPasswordAPI(APIView):
 
             # # sendEmail('Active Code', str(active_code), [user.email, ])
 
-            return Response({"message": "کد تایید ارسال شد", "status": status.HTTP_201_CREATED, 
+            return Response({"message": "Verification code sent", "status": status.HTTP_201_CREATED, 
             'active_code': str(active_code),
             'mobile_number': user.mobile_number,
             'remember_password': True,
@@ -266,7 +266,7 @@ class ScoreAPI(APIView):
 #                 add_person = persons_number - main_capacity
 #                 add_persentage_price = add_person*add_percentage
 #                 room_add_price = room_price + ((room_price*add_persentage_price)/100 )
-#                 # به ازای هر فرد افزوده ظرفیت درصد روزانه افزایش میابد
+#                 # For each additional person, daily capacity percentage increases
 #                 total_price = room_add_price * days
 #             else:
 #                 total_price = room_price * days

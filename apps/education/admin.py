@@ -28,23 +28,21 @@ class TermAdmin(admin.ModelAdmin):
         qs = qs.annotate(student = Count('calc_term'))
         return qs
 
-    # @short_description('روزهای برگزاری')
+    @short_description('Days of Week')
     # def display_days_week(self, obj):
-    #     # print(obj.week_days)
     #     date_list_str = ", ".join([date for date in obj.date_term.week_days]) 
     #     return date_list_str
-    @short_description('تعداد دانش آموزان') 
+    @short_description('Number of Students') 
     def count_students_of_term(self, obj):
         return obj.student
     
-    @short_description('هزینه کل') 
+    @short_description('Total Cost') 
     def count_total_cost(self, obj):
         return obj.cost_of_term.total_term_price
 
-    # @short_description('کتاب چندم') 
+    @short_description('Book Edition') 
     # def book_ed(self, obj):
     #     return obj.course.book_ed
-
 
     def duplicate_term(self, request, queryset):
         for term in queryset:
@@ -80,10 +78,10 @@ class TermAdmin(admin.ModelAdmin):
                 #     new_term.count_total_cost = total_cost
                 new_term.save()
 
-    duplicate_term.short_description = "افزودن ترم"
+    duplicate_term.short_description = "Duplicate Term"
     
     # actions = ['duplicate_term']
-        
+    
     
     
     class Media:
@@ -91,10 +89,10 @@ class TermAdmin(admin.ModelAdmin):
             'all': ('css/admin_style.css',)
         }
     
-    @short_description('وضعیت ترم')
+    @short_description('Term Status')
     def display_term_condition(self, obj):
         return (Term.get_value(obj.term_condition))
-    
+
 @admin.register(Cost)
 class CostAdmin(admin.ModelAdmin):
     list_display = ('term', 'meeting_number', 'meeting_price',
@@ -103,7 +101,7 @@ class CostAdmin(admin.ModelAdmin):
     search_fields = ('term', 'branch')
     ordering = ('term', 'branch')
     
-    # برای غیرفعال کردن گزینه افزودن برای هزینه چون باید به صورت inline درکلاس ترم افزوده شود.
+    # To disable add option for cost since it should be added inline within Term class
     def has_add_permission(self, request, obj=None):
         return False
     
@@ -111,3 +109,8 @@ class CostAdmin(admin.ModelAdmin):
         css = {
             'all': ('css/admin_style.css',)
         }
+    
+    @short_description('Term Status')
+    def display_term_condition(self, obj):
+        return (Term.get_value(obj.term_condition))
+    

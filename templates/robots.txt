@@ -1,7 +1,0 @@
-user-agent: *
-Disallow: /Admin/
-
-user-agent: *
-Disallow: /Account/
-
-sitemap: https://momtaz-academy.ir/sitemap.xml

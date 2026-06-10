@@ -31,7 +31,7 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
         token['rank'] = user.rank
         token['id'] = user.id
         if user.rank in ['Admin', 'Teacher']:
-            raise InvalidToken('کاربر ادمین یا استاد از پنل مدیریت وارد شود')
+            raise InvalidToken('Admin or Teacher must login from admin panel')
 
         return token
 
@@ -65,12 +65,11 @@ class ImgUserUpdateSerializer(serializers.ModelSerializer):
     def validate_main_img(self, value):
         # Check if the uploaded file is an image file
         if not value.content_type.startswith('image'):
-            raise serializers.ValidationError("فایل انتخاب شده تصویر نیست")
+            raise serializers.ValidationError("Selected file is not an image")
 
-        # Check the size of the image file (example: limit size to 5MB)
-        max_size = 5 * 1024 * 1024  # 5MB in bytes
+        max_size = 5 * 1024 * 1024
         if value.size > max_size:
-            raise serializers.ValidationError("سایز تصویر بیش از 5 مگابایت است")
+            raise serializers.ValidationError("Image size exceeds 5MB")
 
         return value
 
@@ -89,9 +88,7 @@ class UserCreateSerializer(UserCreateSerializer):
     def validate(self, data):
         customUsers = list(CustomUser.objects.values_list('mobile_number', flat=True))
         if data['mobile_number'] in customUsers:
-            raise serializers.ValidationError("!کاربر با این شماره موبایل موجود نیست")  
-        # elif is_valid_mobile(data['mobile_number']):
-        #     raise serializers.ValidationError("شماره موبایل وارد شده صحیح نیست !")  
+            raise serializers.ValidationError("User with this mobile number already exists!")  
         return data
         
     def create(self,request, validated_data):
@@ -120,7 +117,7 @@ class RememberPasswordSerializer(serializers.Serializer):
         customUsers = list(CustomUser.objects.values_list('mobile_number', flat=True))
         value = next(iter(data.values()))
         if value not in customUsers:
-            raise serializers.ValidationError("!کاربر با این شماره موبایل موجود نیست")        
+            raise serializers.ValidationError("User with this mobile number does not exist!")        
         return data
         
 # ---------------------------------------------------------------------------------------------------

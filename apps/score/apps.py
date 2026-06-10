@@ -4,4 +4,4 @@ from django.apps import AppConfig
 class ScoreConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'apps.score'
-    verbose_name = 'کارنامه'
+    verbose_name = 'Scores Report'

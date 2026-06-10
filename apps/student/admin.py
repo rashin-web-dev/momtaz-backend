@@ -13,18 +13,18 @@ from django.utils.html import format_html
 
 class ScoresInlineAdmin(admin.TabularInline):
     model = Scores
-
+    
     
 @admin.register(Student)    
 class StudentAdmin( admin.ModelAdmin):
-    def get_queryset(self, request):    # برای زمانی که استاد وارد پنل مدیریت برای اعمال نمرات می شود فقط دانش آموزان مربوط به استاد لاگین شده قابل مشاهده وویرایش باشند
+    def get_queryset(self, request):    # To filter students when teacher logs in to enter grades
         qs = super().get_queryset(request)
         if request.user.is_superuser:
             return qs
         students = Student.objects.filter(term_id__teacher_id__user_id = request.user).values_list('id', flat=True)
         return qs.filter(id__in=students)
     # =====================================================
-    @admin.action(description='ارسال پیام') # جهت ارسال پیام گروهی
+    @admin.action(description='Send Message') # For sending bulk messages
     def send_message(self, request, queryset):      
         mobile_numbers = []
         for obj in queryset:
@@ -34,14 +34,14 @@ class StudentAdmin( admin.ModelAdmin):
         return redirect('student_app:send_messages', {'mobile_numbers':mobile_numbers}) 
     # =====================================================
         
-    def get_actions(self, request):   # برای غیرفعال کردن اکشن ارسال پیام برای کاربران اساتید
+    def get_actions(self, request):   # To disable send message action for teachers
             actions = super(StudentAdmin, self).get_actions(request)
             if not request.user.is_superuser:
                 if 'send_message' in actions:
                     del actions['send_message']
             return actions
     # =====================================================
-    # برای نمایش کاربران با رنک دانش آموز و ترم های درحال برگزاری یا درحال ثبت نام هنگام افزودن دانش آموز
+    # To display users with Student rank and terms in registering or performing status when adding a student
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == 'user':
             kwargs["queryset"] = CustomUser.objects.filter(rank = 'Student')
@@ -49,22 +49,22 @@ class StudentAdmin( admin.ModelAdmin):
             kwargs["queryset"] = Term.objects.filter(term_condition__in = ['registering', 'performing'])
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
     # =====================================================
-    @short_description('شماره تماس')
+    @short_description('Phone Number')
     def user_mobile(self, obj):
         return obj.user.mobile_number
     
     # =====================================================
-    @admin.display(description='نام ونام خانوادگی')
+    @admin.display(description='Full Name')
     def user_info(self, obj):
         return f'{obj.user.name} {obj.user.family}'
   
     # =====================================================
-    @short_description('آدرس')
+    @short_description('Address')
     def user_address(self, obj):
         return obj.user.address or '-'
     
     # =====================================================
-    @short_description('تصویر دانش آموز')
+    @short_description('Student Photo')
     def display_image(self, obj):
         if obj.user.main_img:
             return format_html(
@@ -73,17 +73,17 @@ class StudentAdmin( admin.ModelAdmin):
             )
         return '-'
     # =====================================================
-    @short_description('شعبه')
+    @short_description('Branch')
     def display_branch(self, obj):
         return obj.user.branch
         
     # =====================================================
-    # جهت محاسبه تقریبی سن
-    @short_description('سن')
+    # For approximate age calculation
+    @short_description('Age')
     def user_age(self, obj):
         if obj.user.birth_date :
-            return f'{round((jdatetime.date.today() - obj.user.birth_date ).total_seconds()/(24*60*60*30*12))} سال' 
-        return 'ثبت نشده'
+            return f'{round((jdatetime.date.today() - obj.user.birth_date ).total_seconds()/(24*60*60*30*12))} years'
+        return 'Not registered'
     
     # =====================================================
 
@@ -96,7 +96,7 @@ class StudentAdmin( admin.ModelAdmin):
     # ordering = (  '')
     list_editable = ('placement', 'score_active' )
     # inlines = (ScoresInlineAdmin,)
-    # export_as_xls   ماژولی برای گرفتن اکسل اطلاعات از کوئری
+    # export_as_xls   # Module for getting excel from query
     actions = [ send_message,export_as_xls]
     
     def save_related(self, request, form, formsets, change,):

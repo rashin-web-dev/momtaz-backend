@@ -23,7 +23,7 @@ class BranchAdmin(admin.ModelAdmin):
     ordering = ('branch_name',)
     list_editable = ['is_active',]
     
-    @short_description('شماره های تماس شعبه')
+    @short_description('Branch Phone Numbers')
     def display_branch_phones(self, obj):
         return '-'.join([phone.phone_number for phone in obj.branch_phone.all()])
     

@@ -18,11 +18,11 @@ class DateAdmin(admin.ModelAdmin):
     
 
     
-    @short_description('تاریخ پایان') 
+    @short_description('End Date') 
     def get_end_date(self, obj):
         return obj.term.end_date
 
-    @short_description('روزهای برگزاری')
+    @short_description('Days of Week')
     def display_days_week(self, obj):
         date_list_str = ", ".join([date for date in obj.week_days]) 
         return date_list_str

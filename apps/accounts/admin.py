@@ -21,7 +21,7 @@ class StudentInlineAdmin(admin.TabularInline):
                 obj.user = request.user
                 obj.save()
 
-    # # برای ذخیره اپراتوری که دانش آموز راتعیین سطح کرده 
+# To save the operator who assigned the student level
     # def save_model(self, request, obj, form, change):
     #     field = 'placement'
     #     super().save_model(request, obj, form, change)        
@@ -33,8 +33,7 @@ class StudentInlineAdmin(admin.TabularInline):
     # fk_name = "user"
     
 
-
-    # برای نمایش کاربران دانش آموز در هنگام انتخاب کاربر در بخش دانش آموزو ترم های درحال برگزاری یادرحال ثبت نام
+# To display students in user selection for terms in registration or in-progress status
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == 'user':
             kwargs["queryset"] = CustomUser.objects.filter(rank = 'Student')

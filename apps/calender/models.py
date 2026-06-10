@@ -7,29 +7,25 @@ from multiselectfield import MultiSelectField
 
 
 
-
 #=======================================================================================================================================
 
 WEEK_DAYS = [
-        ('شنبه', 'شنبه'),
-        ('یکشنبه', 'یکشنبه'),
-        ('دوشنبه', 'دوشنبه'),
-        ('سه شنبه', 'سه شنبه'),
-        ('چهارشنبه', 'چهارشنبه'),
-        ('پنج شنبه', 'پنج شنبه'),
-        ('جمعه', 'جمعه')
-] 
-    
+        ('Saturday', 'Saturday'),
+        ('Sunday', 'Sunday'),
+        ('Monday', 'Monday'),
+        ('Tuesday', 'Tuesday'),
+        ('Wednesday', 'Wednesday'),
+        ('Thursday', 'Thursday'),
+        ('Friday', 'Friday'),
+]  
     
 class Date(models.Model):
-    term = models.OneToOneField(Term, on_delete=models.CASCADE, null=True, verbose_name='اطلاعات کلی ترم', unique=True, related_name='date_term')     
-    week_days = MultiSelectField(max_length=50, verbose_name='روزهای برگزاری', choices=WEEK_DAYS, null=True)    
-    start_date = jmodels.jDateField(verbose_name='تاریخ شروع', blank=True, null=True, help_text='فرمت: 07-04-1402')
-    register_date = jmodels.jDateField(verbose_name='تاریخ اضافه کردن تقویم',auto_now_add=True)
-    update_date = jmodels.jDateField(verbose_name='تاریخ آخرین ویرایش تقویم', auto_now=True, null=True, blank=True)
+    term = models.OneToOneField(Term, on_delete=models.CASCADE, null=True, verbose_name='Term Information', unique=True, related_name='date_term')      
+    week_days = MultiSelectField(max_length=50, verbose_name='Days of Week', choices=WEEK_DAYS, null=True)    
+    start_date = jmodels.jDateField(verbose_name='Start Date', blank=True, null=True, help_text='Format: YYYY-MM-DD')
+    register_date = jmodels.jDateField(verbose_name='Registration Date',auto_now_add=True)
+    update_date = jmodels.jDateField(verbose_name='Last Updated', auto_now=True, null=True, blank=True)
     slug = models.SlugField(max_length=30, verbose_name='slug', null=True, blank=True)
-    
-    
     
 
     def __str__(self):
@@ -37,9 +33,8 @@ class Date(models.Model):
 
     
 
-
     class Meta:
-        verbose_name = 'تاریخ'
-        verbose_name_plural = 'تاریخ ها' 
+        verbose_name = 'Schedule'
+        verbose_name_plural = 'Schedules'
         
         
