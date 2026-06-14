@@ -1,5 +1,7 @@
 from django.urls import path
 from . import views
+from apps.accounts.views import health
+
 # from rest_framework_swagger.views import get_swagger_view
 
 # schema_view = get_swagger_view(title='Pastebin API')
@@ -10,6 +12,8 @@ from . import views
 app_name='accounts'
 urlpatterns = [
     path('register/',views.RegisterUserAPI.as_view(),name='register'),
+    path('health/',health,name='health'),
+
     # path('swagger/', schema_view, name='swagger'),
 
     path('update-user/<int:id>/',views.UpdateUserAPI,name='update-user'),
